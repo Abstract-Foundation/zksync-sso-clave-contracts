@@ -38,7 +38,10 @@ async function deploy(name: string, deployer: Wallet, proxy: boolean, args?: any
 }
 
 task("deploy", "Deploys ZKsync SSO contracts")
-  .addOptionalParam("privatekey", "private key to the account to deploy the contracts from")
+  // NOTE: There is deliberately no `--privatekey` parameter. The deployer key for non-local
+  // networks is read exclusively from the WALLET_PRIVATE_KEY environment variable (see below),
+  // because a key passed as a CLI argument is recorded in shell history, is visible to every
+  // other process via the process table, and is echoed by CI job logs.
   .addOptionalParam("only", "name of a specific contract to deploy")
   .addFlag("noProxy", "do not deploy transparent proxies for factory and modules")
   .addOptionalParam("implementation", "address of the account implementation to use in the factory")
